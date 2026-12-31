@@ -1,0 +1,87 @@
+/* Полночь: отсчёт, заставка с Дедом Морозом, карточки с предсказаниями (сцена — midnight.js) */
+#show { position: absolute; inset: 0; z-index: 48; display: none; overflow: hidden; background: #051613; --glow: 0; --sh: rgba(0,8,6,.55); color: #8d2324; }
+#show.cards, .mn-ph { --sh: rgba(60,20,10,.4); }
+#show.on { display: block; animation: mn-in .7s both; }
+@keyframes mn-in { from { opacity: 0; } }
+#show canvas, .mn-bg, .mn-wall, .mn-aura, .mn-flash { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.mn-bg { background: radial-gradient(82% 92% at 42% 44%, #2a6a53 0%, #14463a 38%, #0a2a25 68%, #041310 100%); }
+.mn-wall { background: url(card/ny/goldbows.png) 50% 0 / 693px 1104px repeat-x; opacity: .74; }
+.mn-aura { background: radial-gradient(46% 52% at 34% 46%, rgba(255,216,132,.5), rgba(255,190,96,.16) 55%, transparent 100%); animation: mn-breathe 5s ease-in-out infinite alternate; }
+@keyframes mn-breathe { from { opacity: .62; } to { opacity: 1; } }
+.mn-rays { position: absolute; width: 0; height: 0; pointer-events: none; }
+.mn-rays::before { content: ""; position: absolute; left: -1300px; top: -1300px; width: 2600px; height: 2600px; border-radius: 50%; background: repeating-conic-gradient(rgba(255,226,150,.26) 0 7deg, transparent 13deg 24deg, rgba(255,226,150,.15) 31deg 34deg, transparent 40deg 45deg); -webkit-mask: radial-gradient(closest-side, #000 12%, transparent 88%); mask: radial-gradient(closest-side, #000 12%, transparent 88%); animation: mn-spin 150s linear infinite; }
+@keyframes mn-spin { to { transform: rotate(360deg); } }
+
+/* экран с карточками — светлый: обои с бантиками раскрываются кругом от кнопки */
+.mn-day { position: absolute; inset: 0; background: url(card/ny/bows.jpg) 50% 0 repeat-x; clip-path: circle(0 at var(--cx) var(--cy)); pointer-events: none; } #show.cards .mn-day { clip-path: circle(150% at var(--cx) var(--cy)); transition: clip-path 1.5s cubic-bezier(.45,0,.3,1); }
+.mn-star { position: absolute; top: var(--y); transform: translateY(-1100px); pointer-events: none; } #show.cards .mn-star { transform: none; transition: transform 1.3s 1.1s cubic-bezier(.3,1.3,.5,1); }
+.mn-toy2 { transform-origin: 78px -200px; animation: mn-sway 5s ease-in-out infinite alternate; } .mn-toy2 img { display: block; filter: drop-shadow(0 10px 12px var(--sh)); } .mn-toy2 i { position: absolute; left: 78px; bottom: calc(100% - 8px); width: 7px; height: 700px; background: repeating-linear-gradient(160deg, #a98a63 0 4px, #7d6140 4px 7px); }
+
+/* гирлянда и огоньки */
+.mn-lights { position: absolute; pointer-events: none; }
+.mn-lights img { display: block; width: 100%; } .mn-lights .on { position: absolute; left: 0; top: 0; mix-blend-mode: screen; animation: mn-tw 1.8s var(--p) ease-in-out infinite alternate; }
+@keyframes mn-tw { from { opacity: .12; } to { opacity: 1; } }
+.mn-glint { position: absolute; margin: 0; transform: translate(-50%, -50%); pointer-events: none; } .mn-glint svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 0 7px rgba(255,236,180,.95)); animation: mn-glint var(--p) var(--d) ease-in-out infinite both; }
+@keyframes mn-glint { 0%, 62%, 100% { transform: scale(0) rotate(0); opacity: 0; } 76% { transform: scale(1) rotate(50deg); opacity: 1; } 88% { transform: scale(.25) rotate(90deg); opacity: .5; } }
+
+/* надпись из вырезок */
+.mn-title { position: absolute; left: 0; top: 0; pointer-events: none; }
+.mn-wd { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; } #show .mn-wd { transition: transform 1.3s cubic-bezier(.5,0,.2,1); }
+.mn-lt { position: absolute; transform: rotate(var(--t)); filter: drop-shadow(0 10px 12px var(--sh)); }
+#show .mn-lt { animation: mn-stamp .55s var(--d) cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes mn-stamp { from { opacity: 0; transform: rotate(calc(var(--t) + 26deg)) scale(.1); } 45% { opacity: 1; } }
+
+/* Дед Мороз и игрушки */
+.mn-santa { position: absolute; right: 0; bottom: 0; width: 730px; transform-origin: 100% 100%; transition: transform 1.5s cubic-bezier(.2,.9,.3,1.03); pointer-events: none; } .mn-santa > img { display: block; filter: drop-shadow(-8px 6px 26px var(--sh)); }
+#show.count .mn-santa { transform: translate(820px, 60px) rotate(8deg); } #show.splash .mn-santa { transition-delay: .35s; } #show.cards .mn-santa { transform: scale(.81); }
+.mn-toy { position: absolute; top: var(--up); transform-origin: 50% -60px; transition: transform 1.4s calc(.4s + var(--i) * .16s) cubic-bezier(.3,1.35,.5,1); pointer-events: none; } .mn-toy img { display: block; filter: drop-shadow(0 12px 14px var(--sh)); animation: mn-sway calc(4.4s + var(--i) * .5s) ease-in-out infinite alternate; transform-origin: 50% 0; }
+#show.count .mn-toy, #show.cards .mn-toy { transform: translateY(-720px); } #show.cards .mn-toy { transition: transform .7s ease-in; }
+@keyframes mn-sway { from { transform: rotate(-2.6deg); } to { transform: rotate(2.6deg); } }
+
+/* рука с карточкой */
+.mn-hand { position: absolute; width: 0; height: 0; padding: 0; margin: 0; border: 0; background: none; font: inherit; color: inherit; transform: rotate(var(--r)); outline: none; }
+.mn-hc { position: absolute; display: block; filter: drop-shadow(0 14px 18px var(--sh)); } .mn-hh { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; pointer-events: none; } .mn-hh img { position: absolute; max-width: none; filter: drop-shadow(0 8px 10px var(--sh)); }
+.mn-cd { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 100%; height: 100%; border-radius: 3px; background: #fdf8ee; color: #8d2324; overflow: hidden; box-shadow: inset 0 0 0 2px #e2bd6b; }
+.mn-cd > img { flex: none; width: calc(100% - 22px); aspect-ratio: 1; object-fit: cover; display: block; }
+.mn-cd b { font-family: Georgia, "PT Serif", serif; font-weight: 700; font-size: 48px; line-height: 1; letter-spacing: -.055em; text-transform: uppercase; white-space: nowrap; margin: 12px 0 18px; }
+.mn-big { justify-content: flex-start; } .mn-big > img { width: calc(100% - 40px); height: 478px; aspect-ratio: auto; margin-top: 20px; object-position: 50% 30%; }
+.mn-tx { flex: 1; min-height: 0; width: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 36px 12px; text-align: center; overflow: hidden; } .mn-tx b { font-size: 84px; margin: 0; } .mn-tx > span { margin-top: 16px; color: #4a1f1a; font: 400 37px/1.28 Georgia, "PT Serif", serif; letter-spacing: -.012em; text-wrap: balance; }
+
+/* карточка-кнопка */
+.mn-btn { cursor: pointer; z-index: 3; transform: translateX(1500px) rotate(var(--r)); transition: transform 1.2s cubic-bezier(.2,.9,.3,1.04); } #show.ready .mn-btn { transform: rotate(var(--r)); } #show.cards .mn-btn { transform: translateX(1500px) rotate(var(--r)); transition: transform .8s ease-in; }
+.mn-ask { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; box-sizing: border-box; padding: 0 84px 6px 16px; border-radius: 4px; background: #fdf8ee; box-shadow: inset 0 0 0 3px #e2bd6b, inset 0 0 0 9px #fdf8ee, inset 0 0 0 10.5px #e2bd6b; color: #8d2324; font: 700 60px/1.02 Georgia, "PT Serif", serif; letter-spacing: -.05em; text-align: center; }
+#show.ready .mn-btn .mn-hc { animation: mn-pulse 1.7s 1.4s ease-in-out infinite; } @keyframes mn-pulse { 50% { filter: drop-shadow(0 0 34px rgba(255,214,120,.95)); } }
+
+/* шесть карточек и открытая карточка */
+.mn-hands { position: absolute; left: 0; top: 0; } #show:not(.cards) .mn-hands { display: none; }
+.mn-one { cursor: pointer; animation: mn-down 1s calc(.5s + var(--i) * .14s) cubic-bezier(.2,.9,.3,1.05) both; } @keyframes mn-down { from { transform: translateY(-860px) rotate(var(--r)); } }
+.mn-one .mn-hc { transition: filter .25s; } .mn-one:hover .mn-hc, .mn-one.sel .mn-hc { filter: drop-shadow(0 0 5px #cf952c) drop-shadow(0 0 20px rgba(207,149,44,.95)); }
+.mn-seen { position: absolute; right: -34px; bottom: -36px; width: 78px; height: 78px; opacity: 0; transform: scale(0); transition: .5s .3s cubic-bezier(.3,1.5,.5,1); } .mn-seen svg { width: 100%; height: 100%; filter: drop-shadow(0 0 3px #b8862f) drop-shadow(0 0 12px rgba(255,214,120,1)); } .mn-seen path { fill: #ffe08a; } .mn-one.seen .mn-seen { opacity: 1; transform: none; }
+.mn-open { position: absolute; inset: 0; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity .3s, visibility 0s .3s; } .mn-open.on { pointer-events: auto; visibility: visible; opacity: 1; transition: opacity .3s; }
+.mn-veil { position: absolute; inset: 0; background: rgba(60,8,10,.62); } #show.cards .mn-lights .on { mix-blend-mode: normal; }
+.mn-halo { position: absolute; width: 0; height: 0; } .mn-halo::before { content: ""; position: absolute; left: -900px; top: -900px; width: 1800px; height: 1800px; background: radial-gradient(closest-side, rgba(255,214,126,.62), rgba(255,190,96,.2) 48%, transparent); animation: mn-breathe 2.4s ease-in-out infinite alternate; }
+.mn-open.on .mn-bigh { animation: mn-drop .85s cubic-bezier(.2,.9,.3,1.03) both; } @keyframes mn-drop { from { transform: translateY(-1250px) rotate(5deg); } } .mn-open.next .mn-veil, .mn-open.next .mn-halo { animation: none; }
+
+/* кнопка песни */
+.mn-song { position: absolute; left: 30px; bottom: 22px; z-index: 6; display: flex; align-items: center; justify-content: center; gap: 14px; height: 76px; min-width: 76px; box-sizing: border-box; padding: 0 30px 0 24px; border: 0; border-radius: 38px; background: #fdf8ee; box-shadow: inset 0 0 0 3px #e2bd6b, 0 8px 18px var(--sh); color: #8d2324; cursor: pointer; visibility: hidden; transform: translateY(140px); transition: transform .5s cubic-bezier(.3,1.3,.5,1), visibility 0s .5s; }
+.mn-song.show { visibility: visible; transform: none; transition: transform .5s cubic-bezier(.3,1.3,.5,1); } .mn-song:hover { background: #fff; }
+.mn-song svg { flex: none; width: 32px; height: 32px; fill: currentColor; stroke: currentColor; stroke-width: 0; } .mn-song[data-m="sound"] svg { stroke-width: 2.6; stroke-linecap: round; } .mn-song[data-m="sound"] path { fill: none; }
+.mn-song b { font: 700 36px/1 Georgia, "PT Serif", serif; letter-spacing: -.045em; white-space: nowrap; padding-bottom: 4px; } #show.cards .mn-song:not([data-m="sound"]) { padding: 0; } #show.cards .mn-song:not([data-m="sound"]) b { display: none; }
+
+/* отсчёт */
+.mn-count { position: absolute; inset: 0; display: none; } #show.count .mn-count { display: block; }
+.mn-num { position: absolute; left: 0; right: 0; top: 50%; } .mn-num > div { position: absolute; left: 50%; top: 0; display: flex; animation: mn-count .98s cubic-bezier(.2,.9,.3,1) both; } .mn-num img { width: 460px; margin: 0 -14px; filter: drop-shadow(0 26px 34px rgba(0,8,6,.6)); } .mn-num .two img { width: 356px; } .mn-num .two img:first-child { transform: rotate(-4deg); } .mn-num .two img:last-child { transform: translateY(14px) rotate(3deg); }
+@keyframes mn-count { 0% { transform: translate(-50%, -50%) scale(2.1) rotate(9deg); opacity: 0; } 26% { transform: translate(-50%, -50%) scale(1) rotate(-3deg); opacity: 1; } 84% { transform: translate(-50%, -50%) scale(.965) rotate(-2deg); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(.9) rotate(-2deg); opacity: .0; } }
+.mn-ring { position: absolute; left: 50%; top: 50%; } .mn-ring i { position: absolute; width: 58px; height: 58px; margin: -29px; transform: rotate(var(--a)) translateY(-456px); opacity: .22; transition: opacity .3s; } .mn-ring i svg { width: 100%; height: 100%; transition: transform .5s cubic-bezier(.3,1.6,.5,1); transform: scale(.55); } .mn-ring i.lit { opacity: 1; } .mn-ring i.lit svg { transform: scale(1.5); filter: drop-shadow(0 0 12px rgba(255,214,120,1)); }
+#show .mn-title, #show .mn-rays { transition: opacity .6s; } #show.count .mn-title { opacity: 0; } #show.count .mn-rays { left: 50% !important; top: 50% !important; opacity: calc(.25 + var(--glow) * .75); } #show.count .mn-lt { animation: none; opacity: 0; }
+#show.count .mn-lights .on { filter: opacity(var(--glow)); } #show.count .mn-lights > img:first-child { filter: brightness(calc(.35 + var(--glow) * .65)); } #show.count .mn-aura { opacity: calc(.35 + var(--glow) * .65); animation: none; background: radial-gradient(44% 58% at 50% 50%, rgba(255,220,140,.85), rgba(255,190,96,.24) 55%, transparent 100%); }
+.mn-flash { background: radial-gradient(circle at 40% 45%, #fffdf2, #ffe3a0 60%, #ffc865); opacity: 0; } #show.splash:not(.calm) .mn-flash { animation: mn-flash 1.5s ease-out both; } @keyframes mn-flash { from { opacity: 1; } to { opacity: 0; } }
+#show.calm, #show.calm .mn-lt, #show.calm .mn-santa, #show.calm .mn-toy { animation: none; }
+
+/* карточка-подарок на телефоне: рисуется в ширину 390 и растягивается под экран */
+.mn-ph { position: absolute; left: 0; top: 0; width: 390px; overflow: hidden; background: #ece1d3; transform-origin: 0 0; }
+.mn-ph .mn-bg { position: absolute; inset: 0; background: url(card/ny/bows.jpg) 50% 0 / 530px auto repeat; }
+.mn-ph .mn-santa { width: 184px; right: 0; bottom: 0; } .mn-ph .mn-lights .on { mix-blend-mode: normal; }
+.mn-dots i { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: #cf952c; opacity: .5; }
+.mn-ph .mn-hand { animation: mn-drop .9s .1s cubic-bezier(.2,.9,.3,1.03) both; } .mn-ph .mn-big > img { width: calc(100% - 20px); height: var(--ph); margin-top: 10px; object-position: 50% 50%; } .mn-ph .mn-tx { padding: 0 16px 8px; } .mn-ph .mn-tx b { font-size: 47px; } .mn-ph .mn-tx > span { font-size: 20px; line-height: 1.32; margin-top: 10px; }
+@media (prefers-reduced-motion: reduce) { #show *, .mn-ph * { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; } }

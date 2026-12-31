@@ -1,0 +1,47 @@
+/* Личная карточка «2026 Margo’s Wrapped»: экран телевизора 1920×1080 и телефон 1080×1920 */
+.cw { position: absolute; left: 0; top: 0; overflow: hidden; background: #fbf7ee; transform-origin: 0 0; font-family: Georgia, "Noto Serif", "PT Serif", "Times New Roman", serif; letter-spacing: -.055em; color: #8d2324; text-align: left; line-height: 1.08; -webkit-text-size-adjust: none; text-size-adjust: none; }
+.cw.tv { width: 1920px; height: 1080px; } .cw.ph { width: 1080px; height: 1920px; }
+.cw * { box-sizing: border-box; letter-spacing: -.055em; }
+.cw::before { content: ""; position: absolute; inset: 0; background: url(card/noise.png); opacity: .22; }
+.cw-f, .cw-i, .cw-p, .cw-list, .cw-tab, .cw-word, .cw-scale, .cw-wait, .cw-at, .cw-f > svg { position: absolute; }
+.cw-f > svg { overflow: visible; filter: drop-shadow(0 -5px 10px rgba(0,0,0,.36)); }
+.cw-title { position: absolute; left: 0; right: 0; display: flex; justify-content: center; z-index: 9; }
+.cw-title b { flex: none; font-weight: 400; line-height: 1; color: #a32b2b; text-transform: uppercase; white-space: nowrap; transform: scaleX(.8); transform-origin: 50% 0; }
+.cw .f0, .cw .f2 { --ink: #fff8ec; --ln: rgba(255,248,236,.4); } .cw .f1, .cw .f3 { --ink: #8d2324; --ln: rgba(163,43,43,.32); }
+.cw-in { position: absolute; top: 0; width: 452px; height: 912px; transform-origin: 50% 50px; }
+.cw-tab { text-align: center; text-transform: uppercase; line-height: 1; white-space: nowrap; color: var(--ink); }
+.cw-list { z-index: 12; font-size: var(--a); color: var(--ink); }
+.cw-row { border-bottom: 2px solid var(--ln); padding: .22em 0 .28em; }
+.cw-lab { display: block; width: -moz-fit-content; width: fit-content; letter-spacing: -.03em; font-size: var(--l); line-height: 1; color: #a32b2b; background: #fffdf8; border: 1.6px solid #a32b2b; border-radius: 99px; padding: .18em .6em .24em; white-space: nowrap; }
+.cw-ans { margin-top: calc(var(--l) * .18); overflow-wrap: anywhere; }
+.cw-p { background: #fbfaf6; transform: rotate(var(--r)); box-shadow: 0 10px 18px rgba(0,0,0,.3), 0 1px 2px rgba(0,0,0,.25); }
+.cw-p > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.cw-p > .cw-lab { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); width: max-content; max-width: 100%; white-space: normal; text-align: center; border-radius: 20px; box-shadow: 0 3px 7px rgba(50,10,10,.3); }
+.cw-i { transform: rotate(var(--r, 0deg)); } .cw-i.bow { z-index: 30; filter: drop-shadow(0 6px 6px rgba(0,0,0,.35)); } .cw-i.tree { filter: drop-shadow(0 5px 8px rgba(60,20,10,.28)); }
+.cw.low .top { width: 60px !important; top: 60px !important; }
+.cw-word { z-index: 24; left: var(--cx); transform: translateX(-50%) rotate(var(--r)); letter-spacing: -.04em; line-height: 1; color: #a32b2b; background: #fff; border: 2.4px solid #a32b2b; border-radius: 99px; padding: .28em .6em .34em; white-space: nowrap; text-transform: lowercase; box-shadow: 0 5px 9px rgba(50,10,10,.25); }
+.cw-at { z-index: 25; } .cw-at.mid { transform: translateX(-50%); }
+.cw-scale { z-index: 12; display: flex; justify-content: space-between; align-items: center; line-height: 1; }
+.cw-scale span { position: relative; opacity: .6; } .cw-scale .on { opacity: 1; color: #a32b2b; font-size: 1.6em; margin: 0 .16em; }
+.cw-scale svg { position: absolute; left: 50%; top: 50%; width: 1.3em; height: 1.26em; margin: -.63em 0 0 -.65em; overflow: visible; }
+.cw-wait { z-index: 12; } .cw-wait .cw-ans { font-size: var(--a); margin-top: .12em; line-height: 1.05; }
+
+/* телевизор: папки встают по очереди, фотографии ложатся следом, потом банты и слова на ёлке */
+@keyframes cw-up { from { transform: translateY(940px); } to { transform: none; } }
+@keyframes cw-drop { from { opacity: 0; transform: translateY(-50px) rotate(calc(var(--r) * 3)) scale(1.25); } to { opacity: 1; transform: rotate(var(--r)); } }
+@keyframes cw-pop { 0% { opacity: 0; transform: rotate(var(--r, 0deg)) scale(.2); } 70% { opacity: 1; transform: rotate(var(--r, 0deg)) scale(1.12); } 100% { opacity: 1; transform: rotate(var(--r, 0deg)) scale(1); } }
+@keyframes cw-word { from { opacity: 0; transform: translateX(-50%) rotate(var(--r)) scale(.4); } to { opacity: 1; transform: translateX(-50%) rotate(var(--r)) scale(1); } }
+.cw.tv .cw-f { animation: cw-up .7s calc(.1s + var(--i) * .16s) cubic-bezier(.2,.85,.3,1) both; }
+.cw.tv .cw-p { animation: cw-drop .5s calc(.75s + var(--i, 0) * .16s + var(--k, 0) * .11s) cubic-bezier(.3,.8,.3,1) both; }
+.cw.tv .cw-i { animation: cw-pop .45s calc(1.3s + var(--i, 0) * .16s) ease-out both; }
+.cw.tv .cw-word { animation: cw-word .45s calc(1.7s + var(--k, 0) * .28s) cubic-bezier(.3,1.5,.5,1) both; }
+
+/* экран телевизора вокруг карточки */
+#stage.cards > .snow { opacity: 0; } #stage.cards::after { opacity: 0; }
+
+/* телефон: только карточка, целиком на экране — под скриншот */
+#app.cards { background: #fbf7ee; } #app.cards::after { display: none; }
+#app.cards::before { content: ""; position: absolute; inset: 0; background: url(card/noise.png) 0 0 / 87px; opacity: .22; }
+.cw.ph { overflow: visible; background: none; } .cw.ph::before { display: none; } /* низ последней папки уходит за край экрана */
+#app.cards #top, #app.cards > .snow { display: none; }
+#app.cards #view { padding: 0; max-width: none; overflow: hidden; }

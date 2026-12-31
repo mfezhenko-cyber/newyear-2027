@@ -1,0 +1,71 @@
+:root {
+  /* палитра карточек: красная, зелёная, кремовая и белая папки */
+  --f-red: #a62c2d; --f-green: #2f5540; --f-cream: #f4e2d0; --f-white: #fdfaf3; --page: #fbf7ee; --mark: #a32b2b;
+  --burgundy: #8d2324; --burgundy-2: #a32b2b; --burgundy-deep: #fbf7ee; --red: #a32b2b; --red-bright: #c0453f;
+  --pine: #2f5540; --pine-2: #3f6b52; --pine-deep: #24443a; --cream: #fff8ec; --cream-2: #f4e2d0; --paper: #fdfaf3;
+  --gold: #f4e2d0; --gold-light: #fff8ec; --gold-deep: #a32b2b; --wood: #8d2324; --ink: #8d2324; --ink-soft: #a5534c; --night: #2f5540;
+  --serif: Georgia, "Noto Serif", "PT Serif", "Times New Roman", serif; --display: var(--serif); --body: var(--serif);
+  --foil: linear-gradient(#fff8ec, #fff8ec);
+}
+/* цвет букв и линий на каждой папке */
+.t-red, .t-green { --on: #fff8ec; --ln: rgba(255,248,236,.4); } .t-cream, .t-white { --on: #8d2324; --ln: rgba(163,43,43,.32); }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: var(--body); letter-spacing: -.03em; color: var(--ink); background: var(--page); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+
+/* золотая фольга */
+.foil { background: var(--foil); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: foil 7s ease-in-out infinite; }
+@keyframes foil { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+.serif { font-family: var(--serif); font-style: italic; font-weight: 400; }
+.display { font-family: var(--display); }
+
+/* бумага с зерном */
+.scene { position: absolute; inset: 0; overflow: hidden; background: var(--page); }
+.scene::before { content: ""; position: absolute; inset: 0; z-index: 0; background: url(card/noise.png); opacity: .22; pointer-events: none; }
+.scene > * { position: relative; z-index: 1; }
+.scene.k-finale { background: var(--f-green); }
+
+/* белая подпись с красным контуром — как на карточках */
+.pill { display: inline-block; width: -moz-fit-content; width: fit-content; max-width: 100%; font-size: 22px; font-weight: 400; line-height: 1.05; letter-spacing: -.03em; color: var(--mark); background: #fffdf8; border: 1.6px solid var(--mark); border-radius: 99px; padding: .2em .62em .28em; }
+/* заголовок: прописные, чуть сжатые по ширине */
+.up { font-weight: 400; text-transform: uppercase; letter-spacing: -.05em; line-height: 1.02; width: 125%; transform: scaleX(.8); transform-origin: 0 50%; }
+.up.mid { text-align: center; transform-origin: 50% 50%; margin-left: -12.5%; margin-right: -12.5%; }
+
+/* снег */
+canvas.snow, canvas.fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
+
+/* аватары */
+.ava { position: relative; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; flex: none;
+  width: var(--s, 64px); height: var(--s, 64px); background: var(--ac, var(--red)); color: var(--am, var(--cream));
+  box-shadow: 0 0 0 calc(var(--s, 64px) * .045) #fffdf8, 0 4px 10px calc(var(--s, 64px) * .045) rgba(60,15,10,.3); overflow: visible; }
+/* фото лежит поверх буквы: буква видна, только если файла нет */
+.ava img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.ava .mono { font-family: var(--serif); font-size: calc(var(--s, 64px) * .5); line-height: 1; }
+.ava .sym { position: absolute; right: -6%; bottom: -6%; font-size: calc(var(--s, 64px) * .34); line-height: 1; filter: drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
+.ava.dim { filter: saturate(.55); opacity: .45; }
+/* на ёлке ещё не вошедшие гости — чёрно-белые, но не прозрачные: иначе сквозь лицо видно хвою */
+.ball .ava.dim { filter: grayscale(1) contrast(.8) brightness(1.12); opacity: 1; }
+.ava.on { animation: pop .45s cubic-bezier(.3,1.6,.5,1); }
+@keyframes pop { 0% { transform: scale(.6); } 100% { transform: scale(1); } }
+
+/* место для фото */
+.ph-media { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  border: 3px dashed rgba(163,43,43,.5); border-radius: 4px; background: #fdfaf3; color: var(--mark);
+  text-align: center; padding: 16px; overflow: hidden; }
+.ph-media::before { content: "📷"; font-size: 42px; opacity: .85; }
+.ph-media b { font-family: var(--display); font-weight: 500; font-size: 16px; letter-spacing: .04em; text-transform: uppercase; }
+.ph-media code { font-size: 14px; opacity: .8; word-break: break-all; }
+.media-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* незаполненное в квадратных скобках */
+.todo { background: rgba(245, 217, 138, .18); outline: 2px dashed rgba(245, 217, 138, .7); border-radius: 6px; padding: 0 .2em; color: var(--gold-light); }
+
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; } }
+
+/* фото в белой рамке */
+.photo-frame .media-wrap, .photo-frame .ph-media { width: 100%; height: 100%; }
+.cpic { display: block; overflow: hidden; }
+.cpic .media-wrap, .cpic .ph-media { width: 100%; height: 100%; }
+.cpic .media-img { object-position: var(--focus, 50% 50%); }
